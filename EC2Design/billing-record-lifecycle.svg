@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333"/>
+    </marker>
+  </defs>
+
+  <rect width="820" height="340" fill="#ffffff"/>
+
+  <!-- Top annotation -->
+  <text x="390" y="32" text-anchor="middle" font-size="13" fill="#333">Insert/Update BillingRecord</text>
+  <text x="200" y="54" font-size="11" fill="#555">• provisioning → running: Open BillingRecord</text>
+  <text x="200" y="70" font-size="11" fill="#555">• stopping → stopped: Close BillingRecord</text>
+  <text x="200" y="86" font-size="11" fill="#777">  (rebooting → running does NOT open a new record; billing continues)</text>
+
+  <!-- State Machine Service (bold border) -->
+  <rect x="28" y="128" width="192" height="68" rx="8" fill="#fff" stroke="#333" stroke-width="2.5"/>
+  <text x="124" y="158" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">State Machine</text>
+  <text x="124" y="176" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">Service</text>
+
+  <!-- State Transition Event box (solid border, below State Machine) -->
+  <rect x="28" y="218" width="192" height="88" rx="4" fill="#fff" stroke="#aaa" stroke-width="1"/>
+  <text x="124" y="237" text-anchor="middle" font-size="10" fill="#555">State Transition Event</text>
+  <text x="38" y="255" font-size="10" fill="#555">• provisioning → running</text>
+  <text x="38" y="271" font-size="10" fill="#555">• stopping → stopped</text>
+  <text x="38" y="287" font-size="10" fill="#777">  (billing-relevant transitions only)</text>
+
+  <!-- Arrow: State Machine → Billing Service -->
+  <line x1="220" y1="162" x2="326" y2="162" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Billing Service -->
+  <rect x="328" y="128" width="170" height="68" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="413" y="158" text-anchor="middle" font-size="13" fill="#333">Billing</text>
+  <text x="413" y="176" text-anchor="middle" font-size="13" fill="#333">Service</text>
+
+  <!-- Arrow: Billing Service → DB -->
+  <line x1="498" y1="162" x2="602" y2="162" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- DB cylinder -->
+  <ellipse cx="646" cy="200" rx="40" ry="13" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <rect x="606" y="148" width="80" height="52" fill="#fff" stroke="none"/>
+  <line x1="606" y1="148" x2="606" y2="200" stroke="#333" stroke-width="1.5"/>
+  <line x1="686" y1="148" x2="686" y2="200" stroke="#333" stroke-width="1.5"/>
+  <ellipse cx="646" cy="148" rx="40" ry="13" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="646" y="178" text-anchor="middle" font-size="13" font-weight="bold" fill="#333">DB</text>
+
+  <!-- Option A / B note under DB -->
+  <text x="606" y="226" font-size="9.5" fill="#777">Option A: payment_event_id on record</text>
+  <text x="606" y="240" font-size="9.5" fill="#777">Option B: billed_through on record</text>
+</svg>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 660" width="700" height="660" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333"/>
+    </marker>
+  </defs>
+
+  <rect width="700" height="660" fill="#ffffff"/>
+
+  <!-- Clients -->
+  <rect x="200" y="20" width="300" height="46" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="350" y="48" text-anchor="middle" font-size="14" fill="#333">Clients</text>
+
+  <!-- Arrow: Clients → API Gateway -->
+  <line x1="350" y1="66" x2="350" y2="98" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="356" y="86" font-size="10" fill="#777">HTTPS</text>
+
+  <!-- API Gateway -->
+  <rect x="255" y="100" width="190" height="60" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="350" y="126" text-anchor="middle" font-size="13" fill="#333">API Gateway</text>
+  <text x="350" y="143" text-anchor="middle" font-size="10" fill="#777">(Auth + Rate Limiting)</text>
+
+  <!-- Y-split from API Gateway → two branches -->
+  <line x1="350" y1="160" x2="350" y2="177" stroke="#333" stroke-width="1.5"/>
+  <line x1="350" y1="177" x2="192" y2="177" stroke="#333" stroke-width="1.5"/>
+  <line x1="350" y1="177" x2="510" y2="177" stroke="#333" stroke-width="1.5"/>
+  <line x1="192" y1="177" x2="192" y2="195" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="510" y1="177" x2="510" y2="195" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── LEFT BRANCH ── -->
+
+  <!-- Instance Service -->
+  <rect x="107" y="197" width="170" height="58" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="192" y="223" text-anchor="middle" font-size="13" fill="#333">Instance</text>
+  <text x="192" y="241" text-anchor="middle" font-size="13" fill="#333">Service</text>
+
+  <!-- Arrow: Instance Service → State Machine Service -->
+  <line x1="192" y1="255" x2="192" y2="290" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- State Machine Service -->
+  <rect x="97" y="292" width="190" height="58" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="192" y="318" text-anchor="middle" font-size="13" fill="#333">State Machine</text>
+  <text x="192" y="336" text-anchor="middle" font-size="13" fill="#333">Service</text>
+
+  <!-- Arrow: State Machine Service → Provisioner -->
+  <line x1="192" y1="350" x2="192" y2="385" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Provisioner / Scheduler -->
+  <rect x="87" y="387" width="210" height="58" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="192" y="413" text-anchor="middle" font-size="13" fill="#333">Provisioner /</text>
+  <text x="192" y="431" text-anchor="middle" font-size="13" fill="#333">Scheduler</text>
+
+  <!-- Arrow: Provisioner → Host Fleet -->
+  <line x1="192" y1="445" x2="192" y2="478" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Host Fleet outer box -->
+  <rect x="57" y="480" width="270" height="72" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="192" y="498" text-anchor="middle" font-size="11" fill="#777">Host Fleet</text>
+  <!-- Host A -->
+  <rect x="70" y="502" width="72" height="34" rx="6" fill="#fff" stroke="#666" stroke-width="1"/>
+  <text x="106" y="523" text-anchor="middle" font-size="12" fill="#333">Host A</text>
+  <!-- Host B -->
+  <rect x="156" y="502" width="72" height="34" rx="6" fill="#fff" stroke="#666" stroke-width="1"/>
+  <text x="192" y="523" text-anchor="middle" font-size="12" fill="#333">Host B</text>
+  <!-- ... -->
+  <text x="252" y="523" font-size="14" fill="#999">...</text>
+
+  <!-- ── RIGHT BRANCH ── -->
+
+  <!-- Billing Service -->
+  <rect x="428" y="197" width="165" height="58" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="511" y="223" text-anchor="middle" font-size="13" fill="#333">Billing</text>
+  <text x="511" y="241" text-anchor="middle" font-size="13" fill="#333">Service</text>
+
+  <!-- Arrow: Billing Service → Payment Service -->
+  <line x1="511" y1="255" x2="511" y2="290" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Payment Service -->
+  <rect x="433" y="292" width="157" height="58" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="511" y="318" text-anchor="middle" font-size="13" fill="#333">Payment</text>
+  <text x="511" y="336" text-anchor="middle" font-size="13" fill="#333">Service</text>
+
+  <!-- Arrow: Payment Service → Notification Service -->
+  <line x1="511" y1="350" x2="511" y2="385" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Notification Service -->
+  <rect x="433" y="387" width="157" height="58" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="511" y="413" text-anchor="middle" font-size="13" fill="#333">Notification</text>
+  <text x="511" y="431" text-anchor="middle" font-size="13" fill="#333">Service</text>
+
+  <!-- ── SHARED STORAGE ── -->
+  <line x1="30" y1="578" x2="670" y2="578" stroke="#ccc" stroke-width="1" stroke-dasharray="5 3"/>
+  <text x="350" y="596" text-anchor="middle" font-size="11" fill="#999">Shared Storage</text>
+
+  <!-- Postgres -->
+  <rect x="66" y="606" width="135" height="52" rx="6" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="134" y="628" text-anchor="middle" font-size="12" fill="#333">Postgres</text>
+  <text x="134" y="645" text-anchor="middle" font-size="10" fill="#777">(Instances, Hosts)</text>
+
+  <!-- Redis -->
+  <rect x="248" y="606" width="135" height="52" rx="6" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="316" y="628" text-anchor="middle" font-size="12" fill="#333">Redis</text>
+  <text x="316" y="645" text-anchor="middle" font-size="10" fill="#777">(State Cache)</text>
+
+  <!-- Kafka -->
+  <rect x="430" y="606" width="135" height="52" rx="6" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <text x="498" y="628" text-anchor="middle" font-size="12" fill="#333">Kafka</text>
+  <text x="498" y="645" text-anchor="middle" font-size="10" fill="#777">(Events)</text>
+</svg>
